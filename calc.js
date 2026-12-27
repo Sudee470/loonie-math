@@ -217,10 +217,15 @@ const pages = {
     const rows = [["Tax taken from your pay", [whole.format(held)]], ["Your tax for " + year, [whole.format(tax)], "fed"]];
     if (side) rows.push(["Of that, pension plan on your own business", [whole.format(pay(gross, code, more).ownPension)]]);
     if (saved > .5) rows.push(["What your deductions and credits saved you", [whole.format(saved)]]);
+    // Tuition only lowers tax. Whatever isn't needed to bring federal tax to zero is kept for later years.
+    const fed = RATES.years[year].fed, before = pay(gross, code, { ...more, tuition: 0 }).federal / (code === "QC" ? 1 - fed.quebecCut : 1);
+    const used = Math.min(more.tuition, before / fed.steps[0][1]), kept = more.tuition - used;
+    if (more.tuition) rows.push(["Tuition used this year", [whole.format(used)]], ["Tuition left for later years", [whole.format(kept)]]);
     rows.push([back >= 0 ? "Refund" : "Still to pay", [whole.format(Math.abs(back))], back >= 0 ? "keep" : "", true]);
     table(["", "Amount"], rows);
     const next = tax - bill({ ...more, rrsp: more.rrsp + 1000 }), text = [];
     if (next > 1) text.push(`Putting $1,000 ${more.rrsp ? "more " : ""}in your RRSP by March 1, ${RATES.now} would save you about ${whole.format(next)} in tax.`);
+    if (kept > .5) text.push("Your federal tax is zero, so you don’t need the rest of your tuition this year. It isn’t paid out as cash, but you can save it for a year when you owe tax.");
     if (code === "QC") text.push("You file two returns in Quebec, one for Canada and one for Quebec. This is both together.");
     warn(text.join(" "));
   },

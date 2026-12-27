@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Canadian mortgage payment calculator | Loonie Math</title>
+<meta name="description" content="Work out a mortgage payment the Canadian way, with mortgage insurance and total interest.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='30' height='30' aria-hidden='true'%3E%3Cpath fill='%23f2b632' d='M16 1l7.5 2.7 5.2 6 1.3 8-2.9 7.4-6.2 5L16 31l-4.9-.9-6.2-5L2 17.700l1.300-8 5.200-6z'/%3E%3Cpath fill='none' stroke='%230f5238' stroke-width='3' stroke-linecap='round' d='M10 12h12M10 20h12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://looniemath.pages.dev/mortgage">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loonie Math">
+<meta property="og:title" content="Canadian mortgage payment calculator">
+<meta property="og:description" content="Work out a mortgage payment the Canadian way, with mortgage insurance and total interest.">
+<meta property="og:url" content="https://looniemath.pages.dev/mortgage">
+<meta property="og:image" content="https://looniemath.pages.dev/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canadian mortgage payment calculator", "url": "https://looniemath.pages.dev/mortgage", "description": "Work out a mortgage payment the Canadian way, with mortgage insurance and total interest.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+</head>
+<body data-calc="mortgage">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><header class="bar"><a class="brand" href="./"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#f2b632" d="M16 1l7.5 2.7 5.2 6 1.3 8-2.9 7.4-6.2 5L16 31l-4.9-.9-6.2-5L2 17.700l1.300-8 5.200-6z"/><path fill="none" stroke="#0f5238" stroke-width="3" stroke-linecap="round" d="M10 12h12M10 20h12"/></svg>Loonie Math</a><nav aria-label="Calculators"><a href="./">Pay</a><a href="tax-refund.html">Tax refund</a><a href="rrsp.html">RRSP</a><a href="#all">All calculators</a></nav></header><form id="ask" class="wrap"><h1>Mortgage payment</h1>
+<p class="say">A <span class="nb">$<input type="text" inputmode="decimal" autocomplete="off" id="amount" value="600,000" aria-label="Home price" data-money></span> home with <span class="nb">$<input type="text" inputmode="decimal" autocomplete="off" id="down" value="60,000" aria-label="Down payment" data-money></span> down at <span class="nb"><input type="text" inputmode="decimal" autocomplete="off" id="rate" value="4.5" aria-label="Interest rate, percent">%</span> over <select id="years" aria-label="Length of the mortgage"><option value="5">5 years</option><option value="10">10 years</option><option value="15">15 years</option><option value="20">20 years</option><option value="25" selected>25 years</option><option value="30">30 years</option></select>, paid <select id="often" aria-label="How often you pay"><option value="month">monthly</option><option value="two">every 2 weeks</option><option value="fast">every 2 weeks, faster</option></select></p></form></div>
+<main id="main">
+<section class="wrap" id="answer" aria-label="Answer">
+<noscript><p>This calculator needs JavaScript, which is turned off in your browser.</p></noscript>
+<p class="result" aria-live="polite"><output id="big"></output> <span id="said"></span></p>
+<div id="strip" role="img" aria-label=""></div>
+<table id="lines"><thead></thead><tbody></tbody></table>
+<p id="note" hidden></p>
+<p class="fine">For fixed-rate mortgages, with the rate staying the same the whole time. Property tax, heating, condo fees and closing costs are extra. The rate shown is only an example.</p>
+</section><section class="wrap"><h2>Common questions</h2><h3>What is the smallest down payment in Canada?</h3><p>5% of the first $500,000 and 10% of the part from $500,000 to $1.5 million. At $1.5 million or more it is 20% of the whole price.</p><h3>What is mortgage insurance?</h3><p>It protects the lender, not you, and is needed when you put less than 20% down. It costs 2.8% to 4% of the loan, and 0.2 points more for a 30-year mortgage. It is usually added to the loan, as it is here. Some provinces charge sales tax on it, which you pay up front.</p><h3>What does “every 2 weeks, faster” mean?</h3><p>Banks call it accelerated biweekly. You pay half the monthly amount every two weeks. That makes 26 half payments, the same as 13 monthly payments a year, so you finish sooner and pay less interest.</p><h3>Why doesn’t this match an American calculator?</h3><p>Canadian fixed-rate mortgages add interest twice a year. American ones add it every month, which makes the payment slightly higher.</p></section><section class="wrap" id="all"><h2>All calculators</h2><h3 class="group t0">Tax season</h3><ul class="tools t0"><li><a href="tax-season.html"><b>Tax season 2027 guide</b><span>Dates, what to gather and free ways to file</span></a></li><li><a href="tax-refund.html"><b>Tax refund</b><span>What you’d get back or owe for 2026</span></a></li><li><a href="rrsp.html"><b>RRSP tax savings</b><span>How much tax a contribution saves you</span></a></li><li><a href="newcomer-taxes.html"><b>First tax return in Canada</b><span>A guide for newcomers, students and workers</span></a></li><li><a href="self-employed.html"><b>Self-employed and gig tax</b><span>How much to set aside from side work</span></a></li></ul><h3 class="group t1">Pay and benefits</h3><ul class="tools t1"><li><a href="./"><b>Take-home pay</b><span>What’s left after tax, CPP and EI, in every province</span></a></li><li><a href="hourly.html"><b>Hourly wage to salary</b><span>What an hourly wage adds up to in a year</span></a></li><li><a href="child-benefit.html"><b>Canada Child Benefit</b><span>Your monthly payment</span></a></li><li><a href="ei.html"><b>Employment Insurance</b><span>What EI pays if you lose work or have a baby</span></a></li></ul><h3 class="group t2">Saving and debt</h3><ul class="tools t2"><li><a href="tfsa.html"><b>TFSA room</b><span>How much you can put in, also for newcomers</span></a></li><li><a href="rrsp-or-tfsa.html"><b>RRSP or TFSA?</b><span>Which one to use first, with examples</span></a></li><li><a href="savings.html"><b>Savings growth</b><span>What regular saving turns into</span></a></li><li><a href="debt.html"><b>Credit card and debt payoff</b><span>When it’s gone and what it costs</span></a></li></ul><h3 class="group t3">Home, car and everyday</h3><ul class="tools t3"><li><a href="car-loan.html"><b>Car loan</b><span>The monthly payment, with sales tax included</span></a></li><li><a href="rent-split.html"><b>Fair rent split</b><span>Share the rent by what each person earns</span></a></li><li><a href="sales-tax.html"><b>Sales tax</b><span>Add GST, HST or PST, or take it back out</span></a></li><li><a href="tip.html"><b>Tip and bill split</b><span>What each person pays</span></a></li></ul></section>
+</main>
+<footer><div class="bar"><p>Loonie Math. Made in Canada.</p><p><a href="about.html">About and sources</a><a href="privacy.html">Privacy</a></p></div></footer>
+<script src="rates.js"></script><script src="calc.js"></script>
+</body>
+</html>

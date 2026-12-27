@@ -28,7 +28,8 @@ nav a:hover, nav a[aria-current] { color: #fff; text-decoration: underline; text
 h1 { font-size: 1rem; font-weight: 600; color: #d3eee1; }
 .say { margin-top: .5rem; font-size: clamp(1.3rem, 3vw, 1.85rem); font-weight: 700; line-height: 1.75; letter-spacing: -.01em; }
 .say input, .say select { max-width: 100%; border: 0; border-bottom: 2px solid var(--gold); border-radius: 4px 4px 0 0; background-color: #ffffff1f; color: #fff; font-weight: 700; letter-spacing: inherit; padding: .08em .25em; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.say input { field-sizing: content; min-width: 1.8em; text-align: center; margin-left: .1em; }
+.say { position: relative; } .ruler { position: absolute; left: 0; top: 0; visibility: hidden; white-space: pre; font-variant-numeric: tabular-nums; }
+.say input { min-width: 1.8em; text-align: center; margin-left: .1em; }
 .say select { field-sizing: content; cursor: pointer; appearance: none; padding-right: 1em; background: linear-gradient(45deg, transparent 50%, var(--gold) 0) calc(100% - .5em) 55% / .22em .22em no-repeat, linear-gradient(-45deg, transparent 50%, var(--gold) 0) calc(100% - .28em) 55% / .22em .22em no-repeat; background-color: #ffffff1f; }
 .say option { color: #15211b; background: #fff; font-size: 1rem; }
 .say input:hover, .say select:hover { background-color: #ffffff38; } .nb { white-space: nowrap; }
@@ -58,5 +59,6 @@ section p, .prose p, .prose li { max-width: 68ch; } .prose { padding-block: 2.5r
 .links { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; list-style: none; padding: 0; } .links a { display: inline-flex; min-height: 40px; align-items: center; }
 footer { border-top: 1px solid var(--line); margin-top: 2rem; color: var(--soft); } footer .bar { padding-block: 1.2rem; } footer a { color: inherit; margin-right: 1.2rem; display: inline-flex; min-height: 44px; align-items: center; }
 @media (max-width: 560px) { nav { gap: 0 .85rem; } nav a { font-size: .97rem; } th, td { padding-inline: .2rem; font-size: .97rem; } #strip span { padding: .5rem; } }
+@media (max-width: 350px) { th, td { font-size: .88rem; padding-inline: .15rem; } #answer { padding-inline: .8rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { .top, footer, .extra { color: #000; background: none; } }

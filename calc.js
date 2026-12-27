@@ -300,9 +300,9 @@ const pages = {
 };
 
 const run = pages[document.body.dataset.calc];
-// Newer browsers size the boxes in CSS (field-sizing). This is for the others.
-const sized = CSS.supports("field-sizing", "content");
-const fit = i => { if (!sized) i.style.width = Math.max(1.5, i.value.length - .5 * (i.value.match(/[,.]/g) || []).length) + .4 + "ch"; };
+// Make each box as wide as its number, measured in the same type. Kept in em so it still fits when the screen turns.
+const ruler = make("span", null, "ruler");
+const fit = i => { ruler.textContent = i.value || "0"; i.style.width = ruler.getBoundingClientRect().width / parseFloat(getComputedStyle(ruler).fontSize) + .75 + "em"; };
 const tidy = i => { if (i.dataset.money === undefined || !i.value) return; const v = num(i.id); i.value = v.toLocaleString("en-CA", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); if (i.closest(".say")) fit(i); };
 if (run) {
   const form = $("ask");
@@ -319,5 +319,7 @@ if (run) {
   }
   // On a phone, keep the extra boxes folded so the answer is in view.
   if (innerWidth < 800) form.querySelectorAll("details").forEach(d => { d.open = false; });
-  form.querySelectorAll(".say input").forEach(fit); run();
+  form.querySelector(".say").append(ruler);
+  const fitAll = () => form.querySelectorAll(".say input").forEach(fit);
+  fitAll(); document.fonts.ready.then(fitAll); run();
 }

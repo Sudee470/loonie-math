@@ -135,6 +135,7 @@ def page(name, title, about, top, body, calc=None, index=True):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="google-adsense-account" content="ca-pub-5485156668753678">
 <title>{escape(title)} | {NAME}</title>
 <meta name="description" content="{escape(about)}">
 <link rel="icon" href="{ICON}">
@@ -442,8 +443,14 @@ page("about", "About and sources", "Who made Loonie Math, where the numbers come
 
 page("privacy", "Privacy", "What Loonie Math does with your information: the numbers you type stay on your device.", "", f'''<div class="wrap prose"><h1>Privacy</h1>
 <p>The numbers you type stay on your device. The sums are done in your browser, and nothing you enter is sent to us or saved.</p>
-<h2>Accounts and cookies</h2><p>There are no accounts, and this website sets no cookies.</p>
-<h2>Ads</h2><p>There are no ads today. If that changes, this page will explain what the ads collect before they appear.</p>
+<h2>Accounts</h2><p>There are no accounts, and nothing to sign up for.</p>
+<h2>Ads and cookies</h2>
+<p>{NAME} is free, and plans to show ads from Google AdSense to help pay for it. There are no ads yet, and today the site sets no cookies and has no analytics.</p>
+<p>When ads start, this is how they work:</p>
+<ul><li>Google and other advertising companies use cookies to show ads based on your visits to this website and others.</li>
+<li>To show and measure ads, they receive details such as your IP address, browser type and the page you are on.</li>
+<li>You can turn off personalised ads from Google in <a href="https://adssettings.google.com/">Google’s ad settings</a>, and from many other companies at <a href="https://optout.aboutads.info/">aboutads.info</a>.</li></ul>
+<p>Google explains more in <a href="https://policies.google.com/technologies/partner-sites">how it uses information from sites that use its services</a>. We never give advertisers the numbers you type.</p>
 <h2>Links</h2><p>Links to other websites follow those websites’ own privacy rules.</p></div>''')
 page("404", "Page not found", "This page doesn’t exist.", "", '<div class="wrap prose"><h1>Page not found</h1><p>This address doesn’t lead anywhere. <a href="/">Go to the calculators</a>.</p></div>', index=False)
 

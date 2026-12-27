@@ -6,6 +6,8 @@ from pathlib import Path
 
 NAME = "Loonie Math"
 SITE = "https://looniemath.pages.dev"  # change this if the site gets another address
+# Proves to Google Search Console that the site is ours. Keep it.
+VERIFY = '\n<meta name="google-site-verification" content="YkO22oviM1tG976WOFwX5mRJ7NPsZsrnIWrN34kF9Ug">'
 HERE = Path(__file__).parent
 ALL = json.loads((HERE / "rates.js").read_text().split("=", 1)[1].strip().rstrip(";"))
 YEAR = ALL["now"]; LAST = YEAR - 1
@@ -137,7 +139,7 @@ def page(name, title, about, top, body, calc=None, index=True):
 <meta name="description" content="{escape(about)}">
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="{"/" if name == "404" else ""}style.css">
-{search}
+{search}{VERIFY if name == "index" else ""}
 </head>
 <body{f' data-calc="{calc}"' if calc else ""}>
 <a class="skip" href="#main">Skip to content</a>
